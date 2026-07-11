@@ -16,6 +16,11 @@
       "homepage": "https://github.com/retlehs"
     }
   ],
+  "autoload": {
+    "psr-4": {
+        "MiniCms\\": "web/app/themes/mini-cms/src/"
+    }
+  },
   "keywords": [
     "bedrock", "composer", "roots", "wordpress-composer", "wordpress", "wp-composer", "wp-config", "wp"
   ],
