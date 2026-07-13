@@ -21,12 +21,15 @@
                 </a>
             </h2>
 
-            <p>{{ post.preview.length(30) }}</p>
+            <p>
+                {{ post.excerpt.read_more(false) }}
+
+            </p>
         </article>
         {% endfor %}
     </main>
 
-    {{function(wp_footer) }}
+    {{function('wp_footer') }}
 
 </body>
 </html>

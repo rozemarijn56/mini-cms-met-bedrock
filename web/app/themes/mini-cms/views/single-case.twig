@@ -1,17 +1,66 @@
 {% extends "base.twig" %}
 
 {% block content %}
+<article class="case-detail">
+    <header class="case-detail__header">
+        <h1>{{ case.title }}</h1>
 
-<article>
+        {% if case.thumbnail %}
+            <img
+                src="{{ case.thumbnail.src('large') }}"
+                alt="{{ case.thumbnail.alt }}"
+            >
+        {% endif %}
+    </header>
 
-    <h1>
-        {{ case.title }}
-    </h1>
+    <section class="case-detail__meta">
+        {% if case.meta('client') %}
+            <p><strong>Klant:</strong> {{ case.meta('client') }}</p>
+        {% endif %}
 
-    <div>
-        {{ case.content }}
-    </div>
+        {% if case.meta('website') %}
+            <p>
+                <strong>Website:</strong>
+                <a href="{{ case.meta('website') }}" target="_blank" rel="noopener">
+                    {{ case.meta('website') }}
+                </a>
+            </p>
+        {% endif %}
 
+        {% if case.meta('project_duration') %}
+            <p><strong>Projectduur:</strong> {{ case.meta('project_duration') }}</p>
+        {% endif %}
+
+        {% if case.meta('technologies') %}
+            <p><strong>Technologieën:</strong> {{ case.meta('technologies') }}</p>
+        {% endif %}
+    </section>
+
+    {% if case.meta('challenge') %}
+        <section class="case-detail__section">
+            <h2>Uitdaging</h2>
+            <p>{{ case.meta('challenge') }}</p>
+        </section>
+    {% endif %}
+
+    {% if case.meta('solution') %}
+        <section class="case-detail__section">
+            <h2>Oplossing</h2>
+            {{ case.meta('solution') }}
+        </section>
+    {% endif %}
+
+    {% if case.meta('result') %}
+        <section class="case-detail__section">
+            <h2>Resultaat</h2>
+            {{ case.meta('result') }}
+        </section>
+    {% endif %}
+
+    {% if case.content %}
+        <section class="case-detail__content">
+            {{ case.content }}
+        </section>
+    {% endif %}
 </article>
-
 {% endblock %}
