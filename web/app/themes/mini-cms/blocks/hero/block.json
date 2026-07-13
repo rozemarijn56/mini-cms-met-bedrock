@@ -1,0 +1,26 @@
+{
+  "$schema": "https://advancedcustomfields.github.io/schemas/json/main/block.json",
+  "apiVersion": 3,
+  "name": "acf/hero",
+  "title": "Hero",
+  "description": "Introductiesectie met titel, tekst, knop en afbeelding.",
+  "category": "design",
+  "icon": "cover-image",
+  "keywords": [
+    "hero",
+    "banner",
+    "intro"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "style": "file:./style.css"
+}

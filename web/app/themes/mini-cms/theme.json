@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "ink",
+          "name": "Ink",
+          "color": "#17202a"
+        },
+        {
+          "slug": "paper",
+          "name": "Paper",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent",
+          "color": "#2d6a4f"
+        },
+        {
+          "slug": "soft",
+          "name": "Soft",
+          "color": "#f1f5f3"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true
+    }
+  }
+}

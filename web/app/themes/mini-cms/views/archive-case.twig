@@ -1,0 +1,29 @@
+{% extends "base.twig" %}
+
+{% block content %}
+
+<h1>Cases</h1>
+
+<div class="cases">
+
+{% for case in cases %}
+
+    <article>
+
+        <h2>
+            <a href="{{ case.link }}">
+                {{ case.title }}
+            </a>
+        </h2>
+
+        <p>
+            {{ case.preview.length(30) }}
+        </p>
+
+    </article>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

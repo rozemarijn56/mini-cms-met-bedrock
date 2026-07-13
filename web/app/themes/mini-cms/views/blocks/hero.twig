@@ -1,0 +1,52 @@
+{% set title = fields.title ?: 'Voeg een titel toe' %}
+{% set alignment = block.align ?: 'wide' %}
+
+<section
+    class="hero align{{ alignment }}"
+    {% if block.anchor %}
+        id="{{ block.anchor }}"
+    {% endif %}
+>
+    <div class="hero__inner">
+        <div class="hero__content">
+            {% if fields.eyebrow %}
+                <p class="hero__eyebrow">
+                    {{ fields.eyebrow }}
+                </p>
+            {% endif %}
+
+            <h1 class="hero__title">
+                {{ title }}
+            </h1>
+
+            {% if fields.text %}
+                <div class="hero__text">
+                    {{ fields.text }}
+                </div>
+            {% endif %}
+
+            {% if fields.button %}
+                <a
+                    class="hero__button"
+                    href="{{ fields.button.url }}"
+                    target="{{ fields.button.target ?: '_self' }}"
+                >
+                    {{ fields.button.title }}
+                </a>
+            {% endif %}
+        </div>
+
+        {% if fields.image %}
+            <figure class="hero__media">
+                <img
+                    src="{{ fields.image.url }}"
+                    alt="{{ fields.image.alt }}"
+                >
+            </figure>
+        {% elseif is_preview %}
+            <div class="hero__placeholder">
+                Selecteer een afbeelding
+            </div>
+        {% endif %}
+    </div>
+</section>
